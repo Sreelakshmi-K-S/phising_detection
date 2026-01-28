@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🛡️ Phishing Shield</h1>
+        <p class="subtitle">AI-powered link & message analysis</p>
+    </header>
+  
+    <form method="POST">
+        <div class="input-group">
+            <textarea name="user_input" placeholder="Paste suspicious URL or message here..." required></textarea>
+        </div>
+        <button type="submit">
+            <span>Analyze Content</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+    </form>
+
+    {% if result %}
+    <div class="result-card">
+        <div class="result-header">
+            <span class="label">Analysis Result</span>
+            {% if result == "PHISHING" %}
+                <span class="status danger">⚠️ MALICIOUS</span>
+            {% else %}
+                <span class="status safe">✅ SECURE</span>
+            {% endif %}
+        </div>
+
+        <div class="info-row">
+            <span>Input Type</span>
+            <span class="value">{{ input_type }}</span>
+        </div>
+
+        <div class="risk-section">
+            <div class="risk-text">
+                <span>Threat Level</span>
+                <span class="risk-value">{{ risk }}%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill {% if result == 'PHISHING' %}bg-danger{% else %}bg-safe{% endif %}" style="width: {{ risk }}%"></div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
